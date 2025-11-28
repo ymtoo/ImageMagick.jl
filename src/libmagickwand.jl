@@ -400,6 +400,16 @@ function getimageproperty(wand::MagickWand, prop::AbstractString, warnuser::Bool
     end
 end
 
+function setimageproperty(wand::MagickWand, prop::AbstractString, value::AbstractString, warnuser::Bool=true)
+    status = ccall((:MagickSetImageProperty, libwand), Ptr{UInt8}, (Ptr{Cvoid}, Ptr{UInt8}, Ptr{UInt8}), wand, prop, value)
+    if status == convert(Ptr{UInt8}, C_NULL)
+        if warnuser
+           @warn("Failed to set ImageMagick property \"$prop\" to \"$value\"")
+        end
+    end
+    nothing
+end
+
 # # get number of colors in the image
 # magickgetimagecolors(wand::MagickWand) = ccall((:MagickGetImageColors, libwand), Csize_t, (Ptr{Cvoid},), wand)
 

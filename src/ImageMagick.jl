@@ -292,9 +292,12 @@ function magickinfo(file::Union{AbstractString,IO}, properties::Union{Tuple,Abst
 end
 magickinfo(file::Union{AbstractString,IO}, properties...; warnuser=true) = magickinfo(file, properties; warnuser)
 
-function setproperties!(wand; fps=nothing)
+function setproperties!(wand; fps=nothing, properties=Dict{String,String}())
     if fps != nothing
         setimagedelay(wand, fps)
+    end
+    for (k, v) in properties
+        setimageproperty(wand, k, v)
     end
     wand
 end
